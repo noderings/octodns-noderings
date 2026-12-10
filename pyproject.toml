@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "octodns-noderings"
+description = "NodeRings DNS provider for octoDNS"
+authors = [{name = "NodeRings"}]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dynamic = ["version"]
+keywords = ["dns", "octodns", "dns-as-code", "noderings"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Topic :: System :: Systems Administration",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "octodns>=1.22.0",
+    "requests>=2.27.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/noderings/octodns-noderings"
+Source = "https://github.com/noderings/octodns-noderings"
+Issues = "https://github.com/noderings/octodns-noderings/issues"
+Documentation = "https://docs.noderings.com/docs/client-api"
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "pytest-cov",
+    "requests_mock",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "requests_mock",
+    "black>=26.0.0,<27.0.0",
+    "build>=0.7.0",
+    "isort>=5.11.5",
+    "pyflakes>=2.2.0",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "octodns_noderings.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["octodns_noderings*"]
+
+[tool.black]
+line-length=80
+target-version = ["py310", "py311", "py312", "py313", "py314"]
+skip-string-normalization=true
+skip-magic-trailing-comma=true
+
+[tool.isort]
+profile = "black"
+known_first_party="octodns_noderings"
+known_octodns="octodns"
+line_length=80
+sections="FUTURE,STDLIB,THIRDPARTY,OCTODNS,FIRSTPARTY,LOCALFOLDER"
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    'error',
+    'ignore:.*legacy set.*:UserWarning',
+]
+pythonpath = "."
